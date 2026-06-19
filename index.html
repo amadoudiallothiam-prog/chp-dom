@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Notes</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:10px;
+        }
+
+        .info{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        input{
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Calculateur de Notes</h1>
+
+    <div class="info">
+        <p><strong>Instructeur :</strong> AMADOU DIALLO THIAM</p>
+        <p id="date"></p>
+    </div>
+
+    <form id="noteForm">
+        <input type="text" id="matiere" placeholder="Matière" required>
+
+        <input type="number" id="devoir" placeholder="Note du devoir" min="0" max="20" required>
+
+        <input type="number" id="examen" placeholder="Note de l'examen" min="0" max="20" required>
+
+        <button type="submit">Calculer</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Matière</th>
+                <th>Note Devoir</th>
+                <th>Note Examen</th>
+                <th>Note Finale</th>
+                <th>Appréciation</th>
+            </tr>
+        </thead>
+
+        <tbody id="resultat">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+document.getElementById("date").innerHTML =
+"Date : " + new Date().toLocaleDateString();
+
+document.getElementById("noteForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let matiere = document.getElementById("matiere").value;
+    let devoir = parseFloat(document.getElementById("devoir").value);
+    let examen = parseFloat(document.getElementById("examen").value);
+
+    let finale = (0.4 * devoir) + (0.6 * examen);
+
+    let appreciation = "";
+
+    if(finale >= 16){
+        appreciation = "Excellent";
+    }
+    else if(finale >= 14){
+        appreciation = "Très Bien";
+    }
+    else if(finale >= 12){
+        appreciation = "Bien";
+    }
+    else if(finale >= 10){
+        appreciation = "Passable";
+    }
+    else{
+        appreciation = "Faible";
+    }
+
+    let ligne = `
+        <tr>
+            <td>${matiere}</td>
+            <td>${devoir}</td>
+            <td>${examen}</td>
+            <td>${finale.toFixed(2)}</td>
+            <td>${appreciation}</td>
+        </tr>
+    `;
+
+    document.getElementById("resultat").innerHTML += ligne;
+
+    document.getElementById("noteForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
